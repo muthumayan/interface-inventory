@@ -1242,10 +1242,7 @@ relationships, with correlations to network inventory and topology data.<a href=
             <p id="section-toc.1-1.12.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-northbound-interface-attrib" class="internal xref">Northbound Interface Attribute Coverage</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-openconfig-interoperability" class="internal xref">OpenConfig Interoperability</a></p>
-</li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
-            <p id="section-toc.1-1.14.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+            <p id="section-toc.1-1.13.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
@@ -2220,34 +2217,6 @@ registrations requested in a later revision.<a href="#section-9-1" class="pilcro
 </div>
 <p id="appendix-A.2-6">Note how "higher-layer-if"/"lower-layer-if" give the LAG&lt;-&gt;member and VLAN&lt;-&gt;parent relationships directly, in both directions, with no topology-network traversal required; "inventory-ref" and "topology-ref" remain available for clients that still need to correlate back into inventory or topology views. Interface capacity, IP addressing, and per-family MTU come from the mounted base modules; they are not duplicated by the augmentation. "controller-annotation" allows a controller to attach an optional free-form note to an interface.<a href="#appendix-A.2-6" class="pilcrow">¶</a></p>
 <p id="appendix-A.2-7">The "TenGigE0/2/0/1" entry illustrates that an interface may have no "topology-ref" entries while "inventory-ref" remains populated with the known chassis-port component.<a href="#appendix-A.2-7" class="pilcrow">¶</a></p>
-<p id="appendix-A.2-8">The complete source data used in this appendix -- three routers, their IVY network-inventory, IVY inventory-topology, <span>[<a href="#RFC8944" class="cite xref">RFC8944</a>]</span> L2 topology, and <span>[<a href="#RFC8346" class="cite xref">RFC8346</a>]</span>-style L3 topology -- plus the full parent data-tree fixture from which the Section 7.1 mounted-subtree response is derived -- are published as a companion file set:<a href="#appendix-A.2-8" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-A.2-9.1">
-            <p id="appendix-A.2-9.1.1">examples/mobilecore-region3/01-ivy-network-inventory.json<a href="#appendix-A.2-9.1.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-A.2-9.2">
-            <p id="appendix-A.2-9.2.1">examples/mobilecore-region3/02-ivy-inventory-topology.json<a href="#appendix-A.2-9.2.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-A.2-9.3">
-            <p id="appendix-A.2-9.3.1">examples/mobilecore-region3/03-l2-topology.json<a href="#appendix-A.2-9.3.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-A.2-9.4">
-            <p id="appendix-A.2-9.4.1">examples/mobilecore-region3/04-l3-topology.json<a href="#appendix-A.2-9.4.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-A.2-9.5">
-            <p id="appendix-A.2-9.5.1">examples/mobilecore-region3/05-network-interface-schema-mount-v4.json<a href="#appendix-A.2-9.5.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-A.2-9.6">
-            <p id="appendix-A.2-9.6.1">inventory-network-interfaces@2026-11-25.yang (parent module)<a href="#appendix-A.2-9.6.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-A.2-9.7">
-            <p id="appendix-A.2-9.7.1">device-interface-attributes@2026-11-25.yang (mounted module)<a href="#appendix-A.2-9.7.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-A.2-9.8">
-            <p id="appendix-A.2-9.8.1">inventory-network-interfaces.proto (Section 7.4)<a href="#appendix-A.2-9.8.1" class="pilcrow">¶</a></p>
-</li>
-        </ul>
-<p id="appendix-A.2-10">The YANG modules, protobuf schema, source topology payloads, and worked JSON fixture are included in this repository.  The JSON fixture is a synthetic example; interface state/MAC/ifIndex values not present in the source topology payloads are illustrative, not live-device observations.<a href="#appendix-A.2-10" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2368,36 +2337,11 @@ interface, inventory, and topology views. Vendor-specific hardware,
 monitoring, policy, and lifecycle attributes are outside the scope of
 this revision and may be added by future augmentations or
 platform-inventory models.<a href="#appendix-B-5" class="pilcrow">¶</a></p>
-</section>
-</div>
-<div id="openconfig-interoperability">
-<section id="appendix-C">
-      <h2 id="name-openconfig-interoperability">
-<a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-openconfig-interoperability" class="section-name selfRef">OpenConfig Interoperability</a>
-      </h2>
-<p id="appendix-C-1">OpenConfig models are commonly used by controllers to discover
-interface, platform, aggregation, VLAN, and IP information from network
-devices. This document does not require devices to implement the
-proposed network-wide inventory model directly. A controller may collect
-data using OpenConfig models, correlate it with inventory and topology
-data, and expose the resulting interface inventory northbound using the
-model defined here.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
-<p id="appendix-C-2">The proposed model therefore acts as a controller-facing normalization
-model. It preserves standard interface attributes, adds references to
-physical inventory and topology objects, and represents interface
-layering consistently across devices that may use different southbound
-data models.<a href="#appendix-C-2" class="pilcrow">¶</a></p>
-<p id="appendix-C-3">For example, OpenConfig aggregate and platform models can supply LAG
-membership and physical-port information. The controller can map that
-information to "higher-layer-if", "lower-layer-if", and
-"inventory-ref" in the northbound representation. Similarly,
-OpenConfig VLAN and IP models can supply VLAN identifiers, IP addresses,
-and MTU values without requiring those attributes to be duplicated in
-this augmentation.<a href="#appendix-C-3" class="pilcrow">¶</a></p>
+<p id="appendix-B-6">The 'statistics' container of <span>[<a href="#RFC8343" class="cite xref">RFC8343</a>]</span> is intentionally omitted in the northbound interface of the controller.<a href="#appendix-B-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">
-<section id="appendix-D">
+<section id="appendix-C">
       <h2 id="name-authors-addresses">
 <a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
       </h2>
