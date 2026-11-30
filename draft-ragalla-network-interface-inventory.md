@@ -826,19 +826,6 @@ Note how "higher-layer-if"/"lower-layer-if" give the LAG<->member and VLAN<->par
 
 The "TenGigE0/2/0/1" entry illustrates that an interface may have no "topology-ref" entries while "inventory-ref" remains populated with the known chassis-port component.
 
-The complete source data used in this appendix -- three routers, their IVY network-inventory, IVY inventory-topology, {{RFC8944}} L2 topology, and {{RFC8346}}-style L3 topology -- plus the full parent data-tree fixture from which the Section 7.1 mounted-subtree response is derived -- are published as a companion file set:
-
-*  examples/mobilecore-region3/01-ivy-network-inventory.json
-*  examples/mobilecore-region3/02-ivy-inventory-topology.json
-*  examples/mobilecore-region3/03-l2-topology.json
-*  examples/mobilecore-region3/04-l3-topology.json
-*  examples/mobilecore-region3/05-network-interface-schema-mount-v4.json
-*  inventory-network-interfaces@2026-11-25.yang (parent module)
-*  device-interface-attributes@2026-11-25.yang (mounted module)
-*  inventory-network-interfaces.proto (Section 7.4)
-
-The YANG modules, protobuf schema, source topology payloads, and worked JSON fixture are included in this repository.  The JSON fixture is a synthetic example; interface state/MAC/ifIndex values not present in the source topology payloads are illustrative, not live-device observations.
-
 # Northbound Interface Attribute Coverage
 
 A controller's northbound interface should expose the attributes that
@@ -877,26 +864,4 @@ monitoring, policy, and lifecycle attributes are outside the scope of
 this revision and may be added by future augmentations or
 platform-inventory models.
 
-# OpenConfig Interoperability
-
-OpenConfig models are commonly used by controllers to discover
-interface, platform, aggregation, VLAN, and IP information from network
-devices. This document does not require devices to implement the
-proposed network-wide inventory model directly. A controller may collect
-data using OpenConfig models, correlate it with inventory and topology
-data, and expose the resulting interface inventory northbound using the
-model defined here.
-
-The proposed model therefore acts as a controller-facing normalization
-model. It preserves standard interface attributes, adds references to
-physical inventory and topology objects, and represents interface
-layering consistently across devices that may use different southbound
-data models.
-
-For example, OpenConfig aggregate and platform models can supply LAG
-membership and physical-port information. The controller can map that
-information to "higher-layer-if", "lower-layer-if", and
-"inventory-ref" in the northbound representation. Similarly,
-OpenConfig VLAN and IP models can supply VLAN identifiers, IP addresses,
-and MTU values without requiring those attributes to be duplicated in
-this augmentation.
+The 'statistics' container of {{RFC8343}} is intentionally omitted in the northbound interface of the controller.
