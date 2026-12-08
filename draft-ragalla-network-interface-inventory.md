@@ -121,9 +121,11 @@ This gap appears in several common scenarios:
 
 - A controller can learn from {{RFC8345}} which link connects two devices. If that link is implemented as a link aggregation group (LAG) and degrades (for example, due to loss or errors on one member), troubleshooting requires identifying the member interfaces on each device. Although a controller may already infer LAG/member relationships while building topology, {{RFC8345}} does not provide a device-scoped interface inventory (with layering) that can be directly correlated with topology termination points.
 
+  The L2 topology model can describe relationships among links and termination points (including aggregate constructs), but it does not replace a per-device interface inventory view. In particular, northbound consumers still need direct interface-layer relationships (for example, aggregate-to-member and parent-to-subinterface), interface operational attributes, and inventory-port correlation in one device-scoped context.
+
 - Logical interfaces that carry IP traffic (for example, tunnel interfaces or BVIs) may need to be represented as topology termination points, even when they have no direct relationship to IVY physical inventory objects.
 
-- A northbound performance-management system may need to correlate topology state with performance metrics from specific interfaces. Knowledge of only physical ports and termination points may be insufficient when LAG or VLAN interfaces are involved; interface-level identifiers (for example, ifIndex) become important.
+- A northbound performance-management system may need to correlate topology state with performance metrics from specific interfaces. Knowledge of only physical ports and termination points may be insufficient when Tunnel, LAG or VLAN interfaces are involved; interface-level identifiers (for example, ifIndex) become important.
 
 The model proposed in this document allows a controller to expose a per-device interface inventory and its correlations northbound, so clients can navigate from topology views to the underlying device interfaces. The model's completeness and accuracy depend on the data available to the server and on the controller's discovery and reconciliation mechanisms.
 
