@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-06T04:47:02.191733+00:00",
+  "timestamp": "2026-12-08T08:58:05.838053+00:00",
   "repo": "muthumayan/interface-inventory",
   "labels": [
     {
@@ -54,6 +54,43 @@
       "color": "ffffff"
     }
   ],
-  "issues": [],
+  "issues": [
+    {
+      "number": 1,
+      "id": "I_kwDOV4UXtc8AAAABmQZ2tw",
+      "title": "Cleanup the READM.md",
+      "url": "https://github.com/muthumayan/interface-inventory/issues/1",
+      "state": "OPEN",
+      "author": "muthumayan",
+      "authorAssociation": "OWNER",
+      "assignees": [
+        "muthumayan"
+      ],
+      "labels": [],
+      "body": "Right now this is a placeholder content. Clean up to mention what this draft is about and document how to pull and create the html, txt versions using 'make'.",
+      "createdAt": "2026-12-08T04:04:21Z",
+      "updatedAt": "2026-12-08T06:13:50Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 2,
+      "id": "I_kwDOV4UXtc8AAAABmSI6cw",
+      "title": "Streaming telemetry interface",
+      "url": "https://github.com/muthumayan/interface-inventory/issues/2",
+      "state": "OPEN",
+      "author": "muthumayan",
+      "authorAssociation": "OWNER",
+      "assignees": [
+        "ramkrishnagalla"
+      ],
+      "labels": [],
+      "body": "Please reword this to indicate that a streaming interface (Kafka/gRPC) will be introduced at a later point in time. Right now, it talks about gNMI.",
+      "createdAt": "2026-12-08T06:12:54Z",
+      "updatedAt": "2026-12-08T06:13:20Z",
+      "closedAt": null,
+      "comments": []
+    }
+  ],
   "pulls": []
 }
