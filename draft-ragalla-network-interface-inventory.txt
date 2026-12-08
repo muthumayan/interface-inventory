@@ -171,6 +171,14 @@ Table of Contents
       layering) that can be directly correlated with topology
       termination points.
 
+      The L2 topology model can describe relationships among links and
+      termination points (including aggregate constructs), but it does
+      not replace a per-device interface inventory view.  In particular,
+      northbound consumers still need direct interface-layer
+      relationships (for example, aggregate-to-member and parent-to-
+      subinterface), interface operational attributes, and inventory-
+      port correlation in one device-scoped context.
+
    *  Logical interfaces that carry IP traffic (for example, tunnel
       interfaces or BVIs) may need to be represented as topology
       termination points, even when they have no direct relationship to
@@ -179,8 +187,9 @@ Table of Contents
    *  A northbound performance-management system may need to correlate
       topology state with performance metrics from specific interfaces.
       Knowledge of only physical ports and termination points may be
-      insufficient when LAG or VLAN interfaces are involved; interface-
-      level identifiers (for example, ifIndex) become important.
+      insufficient when Tunnel, LAG or VLAN interfaces are involved;
+      interface-level identifiers (for example, ifIndex) become
+      important.
 
    The model proposed in this document allows a controller to expose a
    per-device interface inventory and its correlations northbound, so

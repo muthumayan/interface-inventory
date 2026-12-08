@@ -1275,12 +1275,14 @@ svg {
 <ul class="normal">
 <li class="normal" id="section-3-5.1">
           <p id="section-3-5.1.1">A controller can learn from <span>[<a href="#RFC8345" class="cite xref">RFC8345</a>]</span> which link connects two devices. If that link is implemented as a link aggregation group (LAG) and degrades (for example, due to loss or errors on one member), troubleshooting requires identifying the member interfaces on each device. Although a controller may already infer LAG/member relationships while building topology, <span>[<a href="#RFC8345" class="cite xref">RFC8345</a>]</span> does not provide a device-scoped interface inventory (with layering) that can be directly correlated with topology termination points.<a href="#section-3-5.1.1" class="pilcrow">¶</a></p>
+<p id="section-3-5.1.2">
+The L2 topology model can describe relationships among links and termination points (including aggregate constructs), but it does not replace a per-device interface inventory view. In particular, northbound consumers still need direct interface-layer relationships (for example, aggregate-to-member and parent-to-subinterface), interface operational attributes, and inventory-port correlation in one device-scoped context.<a href="#section-3-5.1.2" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-3-5.2">
           <p id="section-3-5.2.1">Logical interfaces that carry IP traffic (for example, tunnel interfaces or BVIs) may need to be represented as topology termination points, even when they have no direct relationship to IVY physical inventory objects.<a href="#section-3-5.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-3-5.3">
-          <p id="section-3-5.3.1">A northbound performance-management system may need to correlate topology state with performance metrics from specific interfaces. Knowledge of only physical ports and termination points may be insufficient when LAG or VLAN interfaces are involved; interface-level identifiers (for example, ifIndex) become important.<a href="#section-3-5.3.1" class="pilcrow">¶</a></p>
+          <p id="section-3-5.3.1">A northbound performance-management system may need to correlate topology state with performance metrics from specific interfaces. Knowledge of only physical ports and termination points may be insufficient when Tunnel, LAG or VLAN interfaces are involved; interface-level identifiers (for example, ifIndex) become important.<a href="#section-3-5.3.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <p id="section-3-6">The model proposed in this document allows a controller to expose a per-device interface inventory and its correlations northbound, so clients can navigate from topology views to the underlying device interfaces. The model's completeness and accuracy depend on the data available to the server and on the controller's discovery and reconciliation mechanisms.<a href="#section-3-6" class="pilcrow">¶</a></p>
