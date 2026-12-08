@@ -87,103 +87,80 @@ informative:
 
 --- abstract
 
-This document defines a YANG data model for a network-wide inventory of
-physical and logical interfaces, organized by network element. The model
-provides interface attributes, operational state, and layering
-relationships, with correlations to network inventory and topology data.
+This document defines a YANG data model for a network-wide inventory of physical and logical interfaces, organized by network element. The model provides interface attributes, operational state, and layering relationships, with correlations to network inventory and topology data.
 
 --- middle
 
 # Introduction
 
-Network operators and management systems need a consistent inventory
-of physical and logical interfaces across network elements. Such an
-inventory supports per-device retrieval of interface attributes and
-state, as well as correlation with network inventory and topology models.
+Network operators and management systems need a consistent inventory of physical and logical interfaces across network elements. Such an inventory supports per-device retrieval of interface attributes and state, as well as correlation with network inventory and topology models.
 
-An SDN controller can expose this inventory to northbound clients, such
-as higher-level controllers and automation systems, to support
-network-wide operations.
+An SDN controller can expose this inventory to northbound clients, such as higher-level controllers and automation systems, to support network-wide operations.
 
-{{RFC8343}} defines interface data, including operational state
-and interface-layering relationships, for a server. The IVY network
-inventory model {{IVY-INVENTORY}} describes network elements and their
-components, while {{RFC8345}} and the IVY inventory topology
-model {{IVY-TOPOLOGY}} describe topology and its relationship to inventory.
-These models provide complementary information.
+{{RFC8343}} defines interface data, including operational state and interface-layering relationships, for a server. The IVY network inventory model {{IVY-INVENTORY}} describes network elements and their components, while {{RFC8345}} and the IVY inventory topology model {{IVY-TOPOLOGY}} describe topology and its relationship to inventory. These models provide complementary information.
 
-This document defines a network-wide interface inventory organized by
-network element. It reuses {{RFC8343}} interface data and provides
-correlations to network inventory and topology. Sections 5 and 6
-describe the data model, Section 7 describes operations, and Appendix
-A provides a worked example. Discovery and reconciliation of the
-underlying data are implementation-specific.
+This document defines a network-wide interface inventory organized by network element. It reuses {{RFC8343}} interface data and provides correlations to network inventory and topology. Sections 5 and 6 describe the data model, Section 7 describes operations, and Appendix A provides a worked example. Discovery and reconciliation of the underlying data are implementation-specific.
 
 # Conventions and Terminology
 
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL
-NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED",
-"MAY", and "OPTIONAL" in this document are to be interpreted as
-described in BCP 14 {{RFC2119}} {{RFC8174}} when, and only when, they
-appear in all capitals, as shown here.
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 {{RFC2119}} {{RFC8174}} when, and only when, they appear in all capitals, as shown here.
 
-Tree diagrams used in this document follow the notation defined in
-{{RFC8340}}.
+Tree diagrams used in this document follow the notation defined in {{RFC8340}}.
 
-The terms "network element" (NE), "component", and "port" are
-used as defined in {{IVY-INVENTORY}}.  The terms "network", "node",
-"termination point" (TP), and "supporting-node"/"supporting-
-termination-point" are used as defined in {{RFC8345}}.
+The terms "network element" (NE), "component", and "port" are used as defined in {{IVY-INVENTORY}}.  The terms "network", "node", "termination point" (TP), and "supporting-node"/"supporting-termination-point" are used as defined in {{RFC8345}}.
 
 # Problem Statement
 
-A SDN controller may collect interface data from multiple network elements. {{RFC8343}} provides an interface model for a network-element, including interface state and layering. The controller also keeps an inventory of all network elements and their physical component inventory. Depending on the layer in which the controller operates it also keeps track of the topological view of the network (L1, L2 or L3).
+A SDN controller typically collects interface data from multiple network elements. {{RFC8343}} defines interface data for a network element, including operational state and interface layering. The controller also maintains network-element inventory and physical component inventory, and may maintain one or more topology views (for example, L1, L2, or L3).
 
-The IVY inventory model {{IVY-INVENTORY}} describes the network-element inventory, while {{RFC8345}} and the IVY inventory topology model {{IVY-TOPOLOGY}} describe topology and its relationship to inventory. While these models are self-sufficient in mapping topology to physical inventory, they lack the relationship that ties the packet forwarding construct (a.k.a interfaces) to the physical inventory.
+The IVY inventory model {{IVY-INVENTORY}} describes network-element inventory, while {{RFC8345}} and the IVY inventory topology model {{IVY-TOPOLOGY}} describe topology and its relationship to inventory. These models can map topology to physical inventory, but they do not provide a standard relationship that ties forwarding interfaces to physical inventory.
 
-A northbound client (like a multi-domain controller or an OSS) would need to correlate information from several datasets (inventory, topology, interfaces) in order to reconstruct a network wide view.
+As a result, a northbound client (for example, a multi-domain controller or an OSS) must correlate multiple datasets (inventory, topology, and interfaces) to reconstruct a network-wide view.
 
-As an example, a controller can learn from the {{RFC8345}} topology model which link connects two network devices. If that link is realized as a link aggregation group (LAG) and the link degrades (for example, due to loss/errors on one member), troubleshooting typically requires identifying the member interfaces of the LAG on each device. A controller may already collect the LAG and member-interface relationships while building its topology view, but {{RFC8345}} does not provide a device-scoped interface inventory (with layering) that can be correlated directly to the topology termination points.
+This gap appears in several common scenarios:
 
-This document's proposed model allows the controller to expose that per-device interface inventory and its correlations northbound, so that clients can navigate from a topology link to the underlying per-device member interfaces.
+- A controller can learn from {{RFC8345}} which link connects two devices. If that link is implemented as a link aggregation group (LAG) and degrades (for example, due to loss or errors on one member), troubleshooting requires identifying the member interfaces on each device. Although a controller may already infer LAG/member relationships while building topology, {{RFC8345}} does not provide a device-scoped interface inventory (with layering) that can be directly correlated with topology termination points.
 
-As another example, a northbound performance management system may want to correlate the topological state with performance metrics from specific interfaces. Mere knowledge of physical ports and of termination points may not suffice when LAG or VLAN interfaces are involved.
+- Logical interfaces that carry IP traffic (for example, tunnel interfaces or BVIs) may need to be represented as topology termination points, even when they have no direct relationship to IVY physical inventory objects.
 
-This proposed model aggregates interface information from multiple network devices and presents them contextually combining inventory and topological references. The model's
-completeness and accuracy depend on the data available to the server and on the controller's discovery and reconciliation mechanisms.
+- A northbound performance-management system may need to correlate topology state with performance metrics from specific interfaces. Knowledge of only physical ports and termination points may be insufficient when LAG or VLAN interfaces are involved; interface-level identifiers (for example, ifIndex) become important.
+
+The model proposed in this document allows a controller to expose a per-device interface inventory and its correlations northbound, so clients can navigate from topology views to the underlying device interfaces. The model's completeness and accuracy depend on the data available to the server and on the controller's discovery and reconciliation mechanisms.
 
 
 # Relationship to Existing Work
 
-{{RFC8343}} Section 3.3 ("Interface Layering") already defines the generic mechanism this document needs: two read-only leaf-lists, "higher-layer-if" and "lower-layer-if", present on every "/interfaces/interface" entry, explicitly described as the YANG equivalent of the IF-MIB "ifStackTable" ({{RFC8343}} Section 4). A LAG's members populate the LAG's "lower-layer-if"; each member's "higher-layer-if" points back at the LAG.  A VLAN sub-interface's "lower-layer-if" points at its parent physical interface.  This document does not redefine LAG or VLAN semantics; it relies
-entirely on {{RFC8343}} Section 3.3 for interface stacking.
+{{RFC8343}} Section 3.3 ("Interface Layering") already defines the interface-stacking mechanism used by this document. It provides two read-only leaf-lists, "higher-layer-if" and "lower-layer-if", on each "/interfaces/interface" entry, and describes them as the YANG equivalent of the IF-MIB "ifStackTable" ({{RFC8343}} Section 4). For example, a LAG's member interfaces appear in the LAG's "lower-layer-if", and each member's "higher-layer-if" points back to the LAG. Similarly, a VLAN subinterface's "lower-layer-if" points to its parent physical interface. This document does not redefine LAG or VLAN semantics; it relies on {{RFC8343}} Section 3.3 for interface stacking.
 
-{{RFC8528}} ("YANG Schema Mount") defines a mechanism for attaching a schema tree at a mount point. Appendix A illustrates device/LNE-scoped mounted data, but does not prescribe a device key or require one mount per device. This proposal chooses that organization as a data-model design. It uses separate parent and mounted modules. {{RFC8528}} confines paths in a mounted schema to the mount jail; therefore the mounted augmentation represents cross-model inventory/topology identifiers as strings rather than leafrefs into parent-schema data. A server may use shared-schema
-parent-reference metadata for XPath evaluation, but this proposal does not require it. This document does not change {{RFC8345}}, {{RFC8346}}, {{RFC8944}}, or the IVY drafts.
+{{RFC8528}} ("YANG Schema Mount") defines how a schema tree is attached at a mount point. Although Appendix A of {{RFC8528}} illustrates device/LNE-scoped mounted data, it does not prescribe a device key or require one mount per device. This proposal adopts that organization as a data-model choice and uses separate parent and mounted modules.
+
+{{RFC8528}} also confines mounted-schema paths to the mount jail. Therefore, the mounted augmentation in this document represents cross-model inventory and topology correlations as strings, rather than as leafrefs into parent-schema data. A server MAY use shared-schema parent-reference metadata for XPath evaluation, but this proposal does not require it.
+
+This document does not modify {{RFC8345}}, {{RFC8346}}, {{RFC8944}}, or the IVY inventory drafts.
 
 # Data Model Overview
 
 ## Design Summary
 
-- "network-interface-inventory/device" is keyed by "ne-ref", a leafref into the IVY "network-element" list -- the same device identifier already used by inventory, so no new device identity scheme is introduced.
+- "network-interface-inventory/device" is keyed by "ne-ref", a leafref into the IVY "network-element" list. This reuses the device identifier already used by inventory, so no new device identity scheme is introduced.
 
-- Each "device" list entry is a {{RFC8528}} mount point labeled "interfaces-root", under which the server exposes a mounted "ietf-interfaces:interfaces" subtree. The server advertises the mounted module set in schema-mount/YANG Library data.
+- Each "device" list entry is a {{RFC8528}} mount point labeled "interfaces-root". Under this mount point, the server exposes a mounted "ietf-interfaces:interfaces" subtree. The server advertises the mounted module set through schema-mount and YANG Library data.
 
 - Every "if:interface" entry in that mounted subtree is augmented (Section 6) with:
 
-  - an "inventory-ref" carrying the IVY port component identifier, when one is known, within the network element identified by the enclosing device's "ne-ref"; and
+  - an "inventory-ref" carrying the IVY port component identifier, when one is known, for the network element identified by the enclosing device's "ne-ref";
 
-  - zero or more "topology-ref" entries carrying string identifiers for the {{RFC8345}} network/node/termination-point views corresponding to the interface. Interfaces may exist without participating in any topology view; in that case, the "topology-ref" list is not present; and
+  - zero or more "topology-ref" entries carrying string identifiers for the {{RFC8345}} network/node/termination-point views corresponding to the interface. Interfaces may exist without participating in any topology view; in that case, the "topology-ref" list is not present;
 
-  - a "vlan-id" convenience leaf populated from the corresponding {{RFC8944}}-style topology attributes, so a client does not have to dereference "topology-ref" just to read a VLAN tag. {{RFC8343}} can represent VLAN subinterfaces and their layering relationships, but it does not define a standard leaf for the VLAN tag value itself.
+  - a "vlan-id" convenience leaf populated from corresponding {{RFC8944}}-style topology attributes, so a client does not have to dereference "topology-ref" only to read a VLAN tag. {{RFC8343}} can represent VLAN subinterfaces and their layering relationships, but it does not define a standard leaf for the VLAN tag value itself;
 
-  - IP addressing and per-family MTU are represented using {{RFC8344}} (ietf-ip) within the mounted schema set, rather than being duplicated as additional augmentation leaves.
+  - IP addressing and per-family MTU represented by {{RFC8344}} (ietf-ip) within the mounted schema set, rather than duplicated as additional augmentation leaves.
 
-- "higher-layer-if" and "lower-layer-if" are NOT redefined; they are inherited unmodified from {{RFC8343}}. The server populates this operational view from device/interface data and available LAG/VLAN relationships; the discovery and reconciliation mechanism is implementation-specific.
+- "higher-layer-if" and "lower-layer-if" are not redefined; they are inherited unmodified from {{RFC8343}}. The server populates this operational view from device/interface data and available LAG/VLAN relationships. The discovery and reconciliation mechanism is implementation-specific.
 
 The following illustration shows the hierarchy and example correlations.
-Device identifiers are abbreviated, and RouterX represents another
-network element. Arrows indicate relationships, not data containment.
+Device identifiers are abbreviated, and RouterX represents another network element.
+Arrows indicate relationships, not data containment.
 
 ~~~
 network-interface-inventory
@@ -246,12 +223,10 @@ The mounted interface augmentation provides three categories of information:
 
 - An optional controller-provided annotation for information that is specific to the controller's inventory view.
 
-- Most common interface attributes are already addressed in {{RFC8343}}. There are
-other interesting interface attributes such IP addressing and IPv4/IPv6 MTU. These are provided by {{RFC8344}} (ietf-ip), which in turn builds on {{RFC8343}}.
+Most common interface attributes are already addressed in {{RFC8343}}. Other interface attributes, such as IP addressing and IPv4/IPv6 MTU, are provided by {{RFC8344}} (ietf-ip), which builds on {{RFC8343}}.
 
-Normative definitions for the augmentation are in the YANG modules in
-Section 6. Examples are in Appendix A. Informative comparisons and
-mappings are in Appendices B and C.
+Normative definitions for the augmentation are in the YANG modules in Section 6.
+Examples are in Appendix A. Informative comparisons and mappings are in Appendices B and C.
 
 ~~~
    +=======================+==============================+
