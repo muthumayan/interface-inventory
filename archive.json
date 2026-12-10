@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-08T08:58:05.838053+00:00",
+  "timestamp": "2026-12-10T11:59:14.131042+00:00",
   "repo": "muthumayan/interface-inventory",
   "labels": [
     {
@@ -88,6 +88,70 @@
       "body": "Please reword this to indicate that a streaming interface (Kafka/gRPC) will be introduced at a later point in time. Right now, it talks about gNMI.",
       "createdAt": "2026-12-08T06:12:54Z",
       "updatedAt": "2026-12-08T06:13:20Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 3,
+      "id": "I_kwDOV4UXtc8AAAABm1x3QA",
+      "title": "Interface properties that's useful for OSS integration",
+      "url": "https://github.com/muthumayan/interface-inventory/issues/3",
+      "state": "OPEN",
+      "author": "Amudha-Kasivelu",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "The below additional properties might be worth considered in interface exposure out of controller.\n> For vlan cases, its good to have encapsulation type (802.1q or QinQ), outer and inner vlan id for QinQ cases, Associated VRF name, CoS mapping unless these are available through related topology reference",
+      "createdAt": "2026-12-09T17:17:30Z",
+      "updatedAt": "2026-12-09T17:17:30Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 4,
+      "id": "I_kwDOV4UXtc8AAAABm1751A",
+      "title": "Ondemand REST (in addition to RESTConf) API support",
+      "url": "https://github.com/muthumayan/interface-inventory/issues/4",
+      "state": "OPEN",
+      "author": "Amudha-Kasivelu",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Ondemand REST (in addition to RESTConf) API support for Get all interfaces, Get a specific interface by id, Get interfaces filtered by its properties is required for initial sync between Controller and OSS\n\n",
+      "createdAt": "2026-12-09T17:25:38Z",
+      "updatedAt": "2026-12-09T17:25:38Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 5,
+      "id": "I_kwDOV4UXtc8AAAABm19hGg",
+      "title": "REST API based subscription model",
+      "url": "https://github.com/muthumayan/interface-inventory/issues/5",
+      "state": "OPEN",
+      "author": "Amudha-Kasivelu",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "REST API based subscription support for interface updates sent via streaming interface . The subscription model is to support Kafka (kafka topic configuration), RESTConf stream or gRPC etc.",
+      "createdAt": "2026-12-09T17:26:58Z",
+      "updatedAt": "2026-12-09T17:26:58Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 6,
+      "id": "I_kwDOV4UXtc8AAAABm2BbzQ",
+      "title": "Ondemand REST API to support filtering by modified date",
+      "url": "https://github.com/muthumayan/interface-inventory/issues/6",
+      "state": "OPEN",
+      "author": "Amudha-Kasivelu",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "During a resync post a major IT outage, mechanism of filtering interfaces on device based on last modified date on controller provides OSS to sync only the recently modified rather syncing huge number of interfaces. ",
+      "createdAt": "2026-12-09T17:30:17Z",
+      "updatedAt": "2026-12-09T17:30:17Z",
       "closedAt": null,
       "comments": []
     }
